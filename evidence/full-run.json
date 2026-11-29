@@ -1,0 +1,3324 @@
+{
+  "id": "bc925b4430b7",
+  "created_at": "2026-11-29T14:30:17.770857+00:00",
+  "environment": {
+    "python": "3.12.14",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "pytest": "8.4.2",
+    "coverage": "7.10.7",
+    "flask": "3.1.2"
+  },
+  "source_sha256": "b99e9dc91863437343520456b5f602451352d291447edace7856e3122b10f615",
+  "configuration": {
+    "repeats": 5,
+    "timeout_seconds": 10,
+    "fixture_ids": [
+      "shipping",
+      "discount",
+      "passing",
+      "adult",
+      "stock",
+      "fever",
+      "overweight",
+      "freezing",
+      "bonus",
+      "length",
+      "username",
+      "reference"
+    ],
+    "sampling": "authored purposive threshold fixtures"
+  },
+  "summary": {
+    "baseline": {
+      "killed": 12,
+      "survived": 12,
+      "timeout": 0,
+      "invalid": 0,
+      "fault_detection_percent": 50.0,
+      "line_coverage_percent": 100.0,
+      "branch_coverage_percent": 100.0,
+      "coverage_complete": true,
+      "correct_runs": 60,
+      "correct_passed": 60
+    },
+    "enhanced": {
+      "killed": 24,
+      "survived": 0,
+      "timeout": 0,
+      "invalid": 0,
+      "fault_detection_percent": 100.0,
+      "line_coverage_percent": 100.0,
+      "branch_coverage_percent": 100.0,
+      "coverage_complete": true,
+      "correct_runs": 60,
+      "correct_passed": 60
+    },
+    "duration_seconds": 145.259
+  },
+  "fixtures": [
+    {
+      "id": "shipping",
+      "name": "Shipping charge",
+      "requirement": "Orders of at least $50 ship free; otherwise shipping is $5.",
+      "code": "def subject(value):\n    if value >= 50:\n        return 0\n    return 5\n",
+      "baseline_cases": [
+        [
+          20,
+          5
+        ],
+        [
+          60,
+          0
+        ]
+      ],
+      "boundary_cases": [
+        [
+          50,
+          0
+        ]
+      ],
+      "suites": {
+        "baseline": {
+          "correct_runs": [
+            {
+              "fixture_id": "shipping",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 2.0653,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.03s\n",
+              "stderr": "",
+              "coverage": {
+                "covered_lines": 4,
+                "num_statements": 4,
+                "covered_branches": 2,
+                "num_branches": 2,
+                "missing_lines": [],
+                "missing_branches": []
+              }
+            },
+            {
+              "fixture_id": "shipping",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.6771,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "shipping",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5289,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "shipping",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5656,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "shipping",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5847,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            }
+          ],
+          "repeat_consistent": true,
+          "all_correct_passed": true,
+          "coverage": {
+            "covered_lines": 4,
+            "num_statements": 4,
+            "covered_branches": 2,
+            "num_branches": 2,
+            "missing_lines": [],
+            "missing_branches": []
+          },
+          "faults": [
+            {
+              "fault": {
+                "id": "shipping-boundary",
+                "kind": "boundary",
+                "old": ">= 50",
+                "new": "> 50",
+                "witness": 50,
+                "expected": 0,
+                "rationale": "Equality at the specified threshold must follow the inclusive rule."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "shipping",
+                "suite": "baseline",
+                "variant": "shipping-boundary",
+                "status": "survived",
+                "duration_seconds": 0.5382,
+                "exit_code": 0,
+                "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            },
+            {
+              "fault": {
+                "id": "shipping-output",
+                "kind": "output",
+                "old": "return 0",
+                "new": "return None",
+                "witness": 60,
+                "expected": 0,
+                "rationale": "A qualifying input must return the specified value, not None."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "shipping",
+                "suite": "baseline",
+                "variant": "shipping-output",
+                "status": "killed",
+                "duration_seconds": 0.6068,
+                "exit_code": 1,
+                "stdout": ".F                                                                       [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_1 _________________________________\n\n    def test_case_1():\n>       assert subject(60) == 0\nE       assert None == 0\nE        +  where None = subject(60)\n\ntest_subject.py:8: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_1 - assert None == 0\n1 failed, 1 passed in 0.10s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            }
+          ]
+        },
+        "enhanced": {
+          "correct_runs": [
+            {
+              "fixture_id": "shipping",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 2.1764,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.05s\n",
+              "stderr": "",
+              "coverage": {
+                "covered_lines": 4,
+                "num_statements": 4,
+                "covered_branches": 2,
+                "num_branches": 2,
+                "missing_lines": [],
+                "missing_branches": []
+              }
+            },
+            {
+              "fixture_id": "shipping",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.6081,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.03s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "shipping",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5382,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "shipping",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.6855,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.08s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "shipping",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.8231,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.03s\n",
+              "stderr": "",
+              "coverage": null
+            }
+          ],
+          "repeat_consistent": true,
+          "all_correct_passed": true,
+          "coverage": {
+            "covered_lines": 4,
+            "num_statements": 4,
+            "covered_branches": 2,
+            "num_branches": 2,
+            "missing_lines": [],
+            "missing_branches": []
+          },
+          "faults": [
+            {
+              "fault": {
+                "id": "shipping-boundary",
+                "kind": "boundary",
+                "old": ">= 50",
+                "new": "> 50",
+                "witness": 50,
+                "expected": 0,
+                "rationale": "Equality at the specified threshold must follow the inclusive rule."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "shipping",
+                "suite": "enhanced",
+                "variant": "shipping-boundary",
+                "status": "killed",
+                "duration_seconds": 0.6657,
+                "exit_code": 1,
+                "stdout": "..F                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_2 _________________________________\n\n    def test_case_2():\n>       assert subject(50) == 0\nE       assert 5 == 0\nE        +  where 5 = subject(50)\n\ntest_subject.py:11: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_2 - assert 5 == 0\n1 failed, 2 passed in 0.10s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            },
+            {
+              "fault": {
+                "id": "shipping-output",
+                "kind": "output",
+                "old": "return 0",
+                "new": "return None",
+                "witness": 60,
+                "expected": 0,
+                "rationale": "A qualifying input must return the specified value, not None."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "shipping",
+                "suite": "enhanced",
+                "variant": "shipping-output",
+                "status": "killed",
+                "duration_seconds": 0.7402,
+                "exit_code": 1,
+                "stdout": ".FF                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_1 _________________________________\n\n    def test_case_1():\n>       assert subject(60) == 0\nE       assert None == 0\nE        +  where None = subject(60)\n\ntest_subject.py:8: AssertionError\n_________________________________ test_case_2 _________________________________\n\n    def test_case_2():\n>       assert subject(50) == 0\nE       assert None == 0\nE        +  where None = subject(50)\n\ntest_subject.py:11: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_1 - assert None == 0\nFAILED test_subject.py::test_case_2 - assert None == 0\n2 failed, 1 passed in 0.12s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "discount",
+      "name": "Discount eligibility",
+      "requirement": "An order of at least $100 earns a 10% discount; otherwise 0%.",
+      "code": "def subject(value):\n    if value >= 100:\n        return 10\n    return 0\n",
+      "baseline_cases": [
+        [
+          40,
+          0
+        ],
+        [
+          150,
+          10
+        ]
+      ],
+      "boundary_cases": [
+        [
+          100,
+          10
+        ]
+      ],
+      "suites": {
+        "baseline": {
+          "correct_runs": [
+            {
+              "fixture_id": "discount",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 1.9297,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": {
+                "covered_lines": 4,
+                "num_statements": 4,
+                "covered_branches": 2,
+                "num_branches": 2,
+                "missing_lines": [],
+                "missing_branches": []
+              }
+            },
+            {
+              "fixture_id": "discount",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5948,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "discount",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.56,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "discount",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5742,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "discount",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5412,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            }
+          ],
+          "repeat_consistent": true,
+          "all_correct_passed": true,
+          "coverage": {
+            "covered_lines": 4,
+            "num_statements": 4,
+            "covered_branches": 2,
+            "num_branches": 2,
+            "missing_lines": [],
+            "missing_branches": []
+          },
+          "faults": [
+            {
+              "fault": {
+                "id": "discount-boundary",
+                "kind": "boundary",
+                "old": ">= 100",
+                "new": "> 100",
+                "witness": 100,
+                "expected": 10,
+                "rationale": "Equality at the specified threshold must follow the inclusive rule."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "discount",
+                "suite": "baseline",
+                "variant": "discount-boundary",
+                "status": "survived",
+                "duration_seconds": 0.551,
+                "exit_code": 0,
+                "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            },
+            {
+              "fault": {
+                "id": "discount-output",
+                "kind": "output",
+                "old": "return 10",
+                "new": "return None",
+                "witness": 150,
+                "expected": 10,
+                "rationale": "A qualifying input must return the specified value, not None."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "discount",
+                "suite": "baseline",
+                "variant": "discount-output",
+                "status": "killed",
+                "duration_seconds": 0.6924,
+                "exit_code": 1,
+                "stdout": ".F                                                                       [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_1 _________________________________\n\n    def test_case_1():\n>       assert subject(150) == 10\nE       assert None == 10\nE        +  where None = subject(150)\n\ntest_subject.py:8: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_1 - assert None == 10\n1 failed, 1 passed in 0.11s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            }
+          ]
+        },
+        "enhanced": {
+          "correct_runs": [
+            {
+              "fixture_id": "discount",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 2.1259,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.04s\n",
+              "stderr": "",
+              "coverage": {
+                "covered_lines": 4,
+                "num_statements": 4,
+                "covered_branches": 2,
+                "num_branches": 2,
+                "missing_lines": [],
+                "missing_branches": []
+              }
+            },
+            {
+              "fixture_id": "discount",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 1.0405,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "discount",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.8491,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.03s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "discount",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 1.0395,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.03s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "discount",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.7725,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.03s\n",
+              "stderr": "",
+              "coverage": null
+            }
+          ],
+          "repeat_consistent": true,
+          "all_correct_passed": true,
+          "coverage": {
+            "covered_lines": 4,
+            "num_statements": 4,
+            "covered_branches": 2,
+            "num_branches": 2,
+            "missing_lines": [],
+            "missing_branches": []
+          },
+          "faults": [
+            {
+              "fault": {
+                "id": "discount-boundary",
+                "kind": "boundary",
+                "old": ">= 100",
+                "new": "> 100",
+                "witness": 100,
+                "expected": 10,
+                "rationale": "Equality at the specified threshold must follow the inclusive rule."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "discount",
+                "suite": "enhanced",
+                "variant": "discount-boundary",
+                "status": "killed",
+                "duration_seconds": 0.8078,
+                "exit_code": 1,
+                "stdout": "..F                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_2 _________________________________\n\n    def test_case_2():\n>       assert subject(100) == 10\nE       assert 0 == 10\nE        +  where 0 = subject(100)\n\ntest_subject.py:11: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_2 - assert 0 == 10\n1 failed, 2 passed in 0.13s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            },
+            {
+              "fault": {
+                "id": "discount-output",
+                "kind": "output",
+                "old": "return 10",
+                "new": "return None",
+                "witness": 150,
+                "expected": 10,
+                "rationale": "A qualifying input must return the specified value, not None."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "discount",
+                "suite": "enhanced",
+                "variant": "discount-output",
+                "status": "killed",
+                "duration_seconds": 0.7423,
+                "exit_code": 1,
+                "stdout": ".FF                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_1 _________________________________\n\n    def test_case_1():\n>       assert subject(150) == 10\nE       assert None == 10\nE        +  where None = subject(150)\n\ntest_subject.py:8: AssertionError\n_________________________________ test_case_2 _________________________________\n\n    def test_case_2():\n>       assert subject(100) == 10\nE       assert None == 10\nE        +  where None = subject(100)\n\ntest_subject.py:11: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_1 - assert None == 10\nFAILED test_subject.py::test_case_2 - assert None == 10\n2 failed, 1 passed in 0.13s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "passing",
+      "name": "Passing grade",
+      "requirement": "A score of at least 50 passes; lower scores fail.",
+      "code": "def subject(value):\n    if value >= 50:\n        return True\n    return False\n",
+      "baseline_cases": [
+        [
+          30,
+          false
+        ],
+        [
+          80,
+          true
+        ]
+      ],
+      "boundary_cases": [
+        [
+          50,
+          true
+        ]
+      ],
+      "suites": {
+        "baseline": {
+          "correct_runs": [
+            {
+              "fixture_id": "passing",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 3.0429,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.04s\n",
+              "stderr": "",
+              "coverage": {
+                "covered_lines": 4,
+                "num_statements": 4,
+                "covered_branches": 2,
+                "num_branches": 2,
+                "missing_lines": [],
+                "missing_branches": []
+              }
+            },
+            {
+              "fixture_id": "passing",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5891,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "passing",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5744,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "passing",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5896,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "passing",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.6243,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            }
+          ],
+          "repeat_consistent": true,
+          "all_correct_passed": true,
+          "coverage": {
+            "covered_lines": 4,
+            "num_statements": 4,
+            "covered_branches": 2,
+            "num_branches": 2,
+            "missing_lines": [],
+            "missing_branches": []
+          },
+          "faults": [
+            {
+              "fault": {
+                "id": "passing-boundary",
+                "kind": "boundary",
+                "old": ">= 50",
+                "new": "> 50",
+                "witness": 50,
+                "expected": true,
+                "rationale": "Equality at the specified threshold must follow the inclusive rule."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "passing",
+                "suite": "baseline",
+                "variant": "passing-boundary",
+                "status": "survived",
+                "duration_seconds": 0.6023,
+                "exit_code": 0,
+                "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            },
+            {
+              "fault": {
+                "id": "passing-output",
+                "kind": "output",
+                "old": "return True",
+                "new": "return None",
+                "witness": 80,
+                "expected": true,
+                "rationale": "A qualifying input must return the specified value, not None."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "passing",
+                "suite": "baseline",
+                "variant": "passing-output",
+                "status": "killed",
+                "duration_seconds": 0.6648,
+                "exit_code": 1,
+                "stdout": ".F                                                                       [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_1 _________________________________\n\n    def test_case_1():\n>       assert subject(80) == True\nE       assert None == True\nE        +  where None = subject(80)\n\ntest_subject.py:8: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_1 - assert None == True\n1 failed, 1 passed in 0.12s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            }
+          ]
+        },
+        "enhanced": {
+          "correct_runs": [
+            {
+              "fixture_id": "passing",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 2.1442,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.04s\n",
+              "stderr": "",
+              "coverage": {
+                "covered_lines": 4,
+                "num_statements": 4,
+                "covered_branches": 2,
+                "num_branches": 2,
+                "missing_lines": [],
+                "missing_branches": []
+              }
+            },
+            {
+              "fixture_id": "passing",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.576,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.03s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "passing",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5942,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "passing",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.579,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.03s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "passing",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.6085,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            }
+          ],
+          "repeat_consistent": true,
+          "all_correct_passed": true,
+          "coverage": {
+            "covered_lines": 4,
+            "num_statements": 4,
+            "covered_branches": 2,
+            "num_branches": 2,
+            "missing_lines": [],
+            "missing_branches": []
+          },
+          "faults": [
+            {
+              "fault": {
+                "id": "passing-boundary",
+                "kind": "boundary",
+                "old": ">= 50",
+                "new": "> 50",
+                "witness": 50,
+                "expected": true,
+                "rationale": "Equality at the specified threshold must follow the inclusive rule."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "passing",
+                "suite": "enhanced",
+                "variant": "passing-boundary",
+                "status": "killed",
+                "duration_seconds": 0.7048,
+                "exit_code": 1,
+                "stdout": "..F                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_2 _________________________________\n\n    def test_case_2():\n>       assert subject(50) == True\nE       assert False == True\nE        +  where False = subject(50)\n\ntest_subject.py:11: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_2 - assert False == True\n1 failed, 2 passed in 0.12s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            },
+            {
+              "fault": {
+                "id": "passing-output",
+                "kind": "output",
+                "old": "return True",
+                "new": "return None",
+                "witness": 80,
+                "expected": true,
+                "rationale": "A qualifying input must return the specified value, not None."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "passing",
+                "suite": "enhanced",
+                "variant": "passing-output",
+                "status": "killed",
+                "duration_seconds": 0.6478,
+                "exit_code": 1,
+                "stdout": ".FF                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_1 _________________________________\n\n    def test_case_1():\n>       assert subject(80) == True\nE       assert None == True\nE        +  where None = subject(80)\n\ntest_subject.py:8: AssertionError\n_________________________________ test_case_2 _________________________________\n\n    def test_case_2():\n>       assert subject(50) == True\nE       assert None == True\nE        +  where None = subject(50)\n\ntest_subject.py:11: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_1 - assert None == True\nFAILED test_subject.py::test_case_2 - assert None == True\n2 failed, 1 passed in 0.11s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "adult",
+      "name": "Adult eligibility",
+      "requirement": "Age 18 or above is eligible; younger ages are ineligible.",
+      "code": "def subject(value):\n    if value >= 18:\n        return True\n    return False\n",
+      "baseline_cases": [
+        [
+          12,
+          false
+        ],
+        [
+          25,
+          true
+        ]
+      ],
+      "boundary_cases": [
+        [
+          18,
+          true
+        ]
+      ],
+      "suites": {
+        "baseline": {
+          "correct_runs": [
+            {
+              "fixture_id": "adult",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 2.1685,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.03s\n",
+              "stderr": "",
+              "coverage": {
+                "covered_lines": 4,
+                "num_statements": 4,
+                "covered_branches": 2,
+                "num_branches": 2,
+                "missing_lines": [],
+                "missing_branches": []
+              }
+            },
+            {
+              "fixture_id": "adult",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.6735,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "adult",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.6592,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "adult",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.6252,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "adult",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5507,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            }
+          ],
+          "repeat_consistent": true,
+          "all_correct_passed": true,
+          "coverage": {
+            "covered_lines": 4,
+            "num_statements": 4,
+            "covered_branches": 2,
+            "num_branches": 2,
+            "missing_lines": [],
+            "missing_branches": []
+          },
+          "faults": [
+            {
+              "fault": {
+                "id": "adult-boundary",
+                "kind": "boundary",
+                "old": ">= 18",
+                "new": "> 18",
+                "witness": 18,
+                "expected": true,
+                "rationale": "Equality at the specified threshold must follow the inclusive rule."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "adult",
+                "suite": "baseline",
+                "variant": "adult-boundary",
+                "status": "survived",
+                "duration_seconds": 0.5342,
+                "exit_code": 0,
+                "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            },
+            {
+              "fault": {
+                "id": "adult-output",
+                "kind": "output",
+                "old": "return True",
+                "new": "return None",
+                "witness": 25,
+                "expected": true,
+                "rationale": "A qualifying input must return the specified value, not None."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "adult",
+                "suite": "baseline",
+                "variant": "adult-output",
+                "status": "killed",
+                "duration_seconds": 0.7304,
+                "exit_code": 1,
+                "stdout": ".F                                                                       [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_1 _________________________________\n\n    def test_case_1():\n>       assert subject(25) == True\nE       assert None == True\nE        +  where None = subject(25)\n\ntest_subject.py:8: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_1 - assert None == True\n1 failed, 1 passed in 0.12s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            }
+          ]
+        },
+        "enhanced": {
+          "correct_runs": [
+            {
+              "fixture_id": "adult",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 2.6422,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.05s\n",
+              "stderr": "",
+              "coverage": {
+                "covered_lines": 4,
+                "num_statements": 4,
+                "covered_branches": 2,
+                "num_branches": 2,
+                "missing_lines": [],
+                "missing_branches": []
+              }
+            },
+            {
+              "fixture_id": "adult",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 1.0899,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.03s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "adult",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.6357,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "adult",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.6086,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.03s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "adult",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.6147,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.03s\n",
+              "stderr": "",
+              "coverage": null
+            }
+          ],
+          "repeat_consistent": true,
+          "all_correct_passed": true,
+          "coverage": {
+            "covered_lines": 4,
+            "num_statements": 4,
+            "covered_branches": 2,
+            "num_branches": 2,
+            "missing_lines": [],
+            "missing_branches": []
+          },
+          "faults": [
+            {
+              "fault": {
+                "id": "adult-boundary",
+                "kind": "boundary",
+                "old": ">= 18",
+                "new": "> 18",
+                "witness": 18,
+                "expected": true,
+                "rationale": "Equality at the specified threshold must follow the inclusive rule."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "adult",
+                "suite": "enhanced",
+                "variant": "adult-boundary",
+                "status": "killed",
+                "duration_seconds": 0.7866,
+                "exit_code": 1,
+                "stdout": "..F                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_2 _________________________________\n\n    def test_case_2():\n>       assert subject(18) == True\nE       assert False == True\nE        +  where False = subject(18)\n\ntest_subject.py:11: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_2 - assert False == True\n1 failed, 2 passed in 0.14s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            },
+            {
+              "fault": {
+                "id": "adult-output",
+                "kind": "output",
+                "old": "return True",
+                "new": "return None",
+                "witness": 25,
+                "expected": true,
+                "rationale": "A qualifying input must return the specified value, not None."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "adult",
+                "suite": "enhanced",
+                "variant": "adult-output",
+                "status": "killed",
+                "duration_seconds": 0.6993,
+                "exit_code": 1,
+                "stdout": ".FF                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_1 _________________________________\n\n    def test_case_1():\n>       assert subject(25) == True\nE       assert None == True\nE        +  where None = subject(25)\n\ntest_subject.py:8: AssertionError\n_________________________________ test_case_2 _________________________________\n\n    def test_case_2():\n>       assert subject(18) == True\nE       assert None == True\nE        +  where None = subject(18)\n\ntest_subject.py:11: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_1 - assert None == True\nFAILED test_subject.py::test_case_2 - assert None == True\n2 failed, 1 passed in 0.12s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "stock",
+      "name": "Reorder warning",
+      "requirement": "Stock of 5 units or fewer triggers reorder; above 5 does not.",
+      "code": "def subject(value):\n    if value <= 5:\n        return 'reorder'\n    return 'ok'\n",
+      "baseline_cases": [
+        [
+          2,
+          "reorder"
+        ],
+        [
+          10,
+          "ok"
+        ]
+      ],
+      "boundary_cases": [
+        [
+          5,
+          "reorder"
+        ]
+      ],
+      "suites": {
+        "baseline": {
+          "correct_runs": [
+            {
+              "fixture_id": "stock",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 2.2532,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.03s\n",
+              "stderr": "",
+              "coverage": {
+                "covered_lines": 4,
+                "num_statements": 4,
+                "covered_branches": 2,
+                "num_branches": 2,
+                "missing_lines": [],
+                "missing_branches": []
+              }
+            },
+            {
+              "fixture_id": "stock",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.7686,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "stock",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.6962,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.03s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "stock",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5662,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "stock",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5437,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.01s\n",
+              "stderr": "",
+              "coverage": null
+            }
+          ],
+          "repeat_consistent": true,
+          "all_correct_passed": true,
+          "coverage": {
+            "covered_lines": 4,
+            "num_statements": 4,
+            "covered_branches": 2,
+            "num_branches": 2,
+            "missing_lines": [],
+            "missing_branches": []
+          },
+          "faults": [
+            {
+              "fault": {
+                "id": "stock-boundary",
+                "kind": "boundary",
+                "old": "<= 5",
+                "new": "< 5",
+                "witness": 5,
+                "expected": "reorder",
+                "rationale": "Equality at the specified threshold must follow the inclusive rule."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "stock",
+                "suite": "baseline",
+                "variant": "stock-boundary",
+                "status": "survived",
+                "duration_seconds": 0.6551,
+                "exit_code": 0,
+                "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            },
+            {
+              "fault": {
+                "id": "stock-output",
+                "kind": "output",
+                "old": "return 'reorder'",
+                "new": "return None",
+                "witness": 2,
+                "expected": "reorder",
+                "rationale": "A qualifying input must return the specified value, not None."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "stock",
+                "suite": "baseline",
+                "variant": "stock-output",
+                "status": "killed",
+                "duration_seconds": 0.6585,
+                "exit_code": 1,
+                "stdout": "F.                                                                       [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_0 _________________________________\n\n    def test_case_0():\n>       assert subject(2) == 'reorder'\nE       AssertionError: assert None == 'reorder'\nE        +  where None = subject(2)\n\ntest_subject.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_0 - AssertionError: assert None == 'reorder'\n1 failed, 1 passed in 0.10s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            }
+          ]
+        },
+        "enhanced": {
+          "correct_runs": [
+            {
+              "fixture_id": "stock",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 1.988,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.03s\n",
+              "stderr": "",
+              "coverage": {
+                "covered_lines": 4,
+                "num_statements": 4,
+                "covered_branches": 2,
+                "num_branches": 2,
+                "missing_lines": [],
+                "missing_branches": []
+              }
+            },
+            {
+              "fixture_id": "stock",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.6845,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "stock",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5862,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "stock",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.565,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "stock",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5853,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            }
+          ],
+          "repeat_consistent": true,
+          "all_correct_passed": true,
+          "coverage": {
+            "covered_lines": 4,
+            "num_statements": 4,
+            "covered_branches": 2,
+            "num_branches": 2,
+            "missing_lines": [],
+            "missing_branches": []
+          },
+          "faults": [
+            {
+              "fault": {
+                "id": "stock-boundary",
+                "kind": "boundary",
+                "old": "<= 5",
+                "new": "< 5",
+                "witness": 5,
+                "expected": "reorder",
+                "rationale": "Equality at the specified threshold must follow the inclusive rule."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "stock",
+                "suite": "enhanced",
+                "variant": "stock-boundary",
+                "status": "killed",
+                "duration_seconds": 0.6672,
+                "exit_code": 1,
+                "stdout": "..F                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_2 _________________________________\n\n    def test_case_2():\n>       assert subject(5) == 'reorder'\nE       AssertionError: assert 'ok' == 'reorder'\nE         \nE         - reorder\nE         + ok\n\ntest_subject.py:11: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_2 - AssertionError: assert 'ok' == 'reorder'\n1 failed, 2 passed in 0.11s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            },
+            {
+              "fault": {
+                "id": "stock-output",
+                "kind": "output",
+                "old": "return 'reorder'",
+                "new": "return None",
+                "witness": 2,
+                "expected": "reorder",
+                "rationale": "A qualifying input must return the specified value, not None."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "stock",
+                "suite": "enhanced",
+                "variant": "stock-output",
+                "status": "killed",
+                "duration_seconds": 0.9077,
+                "exit_code": 1,
+                "stdout": "F.F                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_0 _________________________________\n\n    def test_case_0():\n>       assert subject(2) == 'reorder'\nE       AssertionError: assert None == 'reorder'\nE        +  where None = subject(2)\n\ntest_subject.py:5: AssertionError\n_________________________________ test_case_2 _________________________________\n\n    def test_case_2():\n>       assert subject(5) == 'reorder'\nE       AssertionError: assert None == 'reorder'\nE        +  where None = subject(5)\n\ntest_subject.py:11: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_0 - AssertionError: assert None == 'reorder'\nFAILED test_subject.py::test_case_2 - AssertionError: assert None == 'reorder'\n2 failed, 1 passed in 0.13s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "fever",
+      "name": "Temperature alert",
+      "requirement": "A temperature of at least 38 triggers the example alert rule.",
+      "code": "def subject(value):\n    if value >= 38:\n        return 'alert'\n    return 'normal'\n",
+      "baseline_cases": [
+        [
+          36,
+          "normal"
+        ],
+        [
+          40,
+          "alert"
+        ]
+      ],
+      "boundary_cases": [
+        [
+          38,
+          "alert"
+        ]
+      ],
+      "suites": {
+        "baseline": {
+          "correct_runs": [
+            {
+              "fixture_id": "fever",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 2.4489,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.04s\n",
+              "stderr": "",
+              "coverage": {
+                "covered_lines": 4,
+                "num_statements": 4,
+                "covered_branches": 2,
+                "num_branches": 2,
+                "missing_lines": [],
+                "missing_branches": []
+              }
+            },
+            {
+              "fixture_id": "fever",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5541,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "fever",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5581,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "fever",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.579,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "fever",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5738,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            }
+          ],
+          "repeat_consistent": true,
+          "all_correct_passed": true,
+          "coverage": {
+            "covered_lines": 4,
+            "num_statements": 4,
+            "covered_branches": 2,
+            "num_branches": 2,
+            "missing_lines": [],
+            "missing_branches": []
+          },
+          "faults": [
+            {
+              "fault": {
+                "id": "fever-boundary",
+                "kind": "boundary",
+                "old": ">= 38",
+                "new": "> 38",
+                "witness": 38,
+                "expected": "alert",
+                "rationale": "Equality at the specified threshold must follow the inclusive rule."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "fever",
+                "suite": "baseline",
+                "variant": "fever-boundary",
+                "status": "survived",
+                "duration_seconds": 0.5736,
+                "exit_code": 0,
+                "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            },
+            {
+              "fault": {
+                "id": "fever-output",
+                "kind": "output",
+                "old": "return 'alert'",
+                "new": "return None",
+                "witness": 40,
+                "expected": "alert",
+                "rationale": "A qualifying input must return the specified value, not None."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "fever",
+                "suite": "baseline",
+                "variant": "fever-output",
+                "status": "killed",
+                "duration_seconds": 0.7387,
+                "exit_code": 1,
+                "stdout": ".F                                                                       [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_1 _________________________________\n\n    def test_case_1():\n>       assert subject(40) == 'alert'\nE       AssertionError: assert None == 'alert'\nE        +  where None = subject(40)\n\ntest_subject.py:8: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_1 - AssertionError: assert None == 'alert'\n1 failed, 1 passed in 0.11s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            }
+          ]
+        },
+        "enhanced": {
+          "correct_runs": [
+            {
+              "fixture_id": "fever",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 2.0146,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.03s\n",
+              "stderr": "",
+              "coverage": {
+                "covered_lines": 4,
+                "num_statements": 4,
+                "covered_branches": 2,
+                "num_branches": 2,
+                "missing_lines": [],
+                "missing_branches": []
+              }
+            },
+            {
+              "fixture_id": "fever",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5776,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "fever",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.6252,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "fever",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5624,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "fever",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5709,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            }
+          ],
+          "repeat_consistent": true,
+          "all_correct_passed": true,
+          "coverage": {
+            "covered_lines": 4,
+            "num_statements": 4,
+            "covered_branches": 2,
+            "num_branches": 2,
+            "missing_lines": [],
+            "missing_branches": []
+          },
+          "faults": [
+            {
+              "fault": {
+                "id": "fever-boundary",
+                "kind": "boundary",
+                "old": ">= 38",
+                "new": "> 38",
+                "witness": 38,
+                "expected": "alert",
+                "rationale": "Equality at the specified threshold must follow the inclusive rule."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "fever",
+                "suite": "enhanced",
+                "variant": "fever-boundary",
+                "status": "killed",
+                "duration_seconds": 1.0246,
+                "exit_code": 1,
+                "stdout": "..F                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_2 _________________________________\n\n    def test_case_2():\n>       assert subject(38) == 'alert'\nE       AssertionError: assert 'normal' == 'alert'\nE         \nE         - alert\nE         + normal\n\ntest_subject.py:11: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_2 - AssertionError: assert 'normal' == 'alert'\n1 failed, 2 passed in 0.17s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            },
+            {
+              "fault": {
+                "id": "fever-output",
+                "kind": "output",
+                "old": "return 'alert'",
+                "new": "return None",
+                "witness": 40,
+                "expected": "alert",
+                "rationale": "A qualifying input must return the specified value, not None."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "fever",
+                "suite": "enhanced",
+                "variant": "fever-output",
+                "status": "killed",
+                "duration_seconds": 0.7148,
+                "exit_code": 1,
+                "stdout": ".FF                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_1 _________________________________\n\n    def test_case_1():\n>       assert subject(40) == 'alert'\nE       AssertionError: assert None == 'alert'\nE        +  where None = subject(40)\n\ntest_subject.py:8: AssertionError\n_________________________________ test_case_2 _________________________________\n\n    def test_case_2():\n>       assert subject(38) == 'alert'\nE       AssertionError: assert None == 'alert'\nE        +  where None = subject(38)\n\ntest_subject.py:11: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_1 - AssertionError: assert None == 'alert'\nFAILED test_subject.py::test_case_2 - AssertionError: assert None == 'alert'\n2 failed, 1 passed in 0.14s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "overweight",
+      "name": "Parcel weight",
+      "requirement": "A parcel at most 20 kg is accepted; heavier parcels are rejected.",
+      "code": "def subject(value):\n    if value <= 20:\n        return 'accept'\n    return 'reject'\n",
+      "baseline_cases": [
+        [
+          10,
+          "accept"
+        ],
+        [
+          30,
+          "reject"
+        ]
+      ],
+      "boundary_cases": [
+        [
+          20,
+          "accept"
+        ]
+      ],
+      "suites": {
+        "baseline": {
+          "correct_runs": [
+            {
+              "fixture_id": "overweight",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 2.2862,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.03s\n",
+              "stderr": "",
+              "coverage": {
+                "covered_lines": 4,
+                "num_statements": 4,
+                "covered_branches": 2,
+                "num_branches": 2,
+                "missing_lines": [],
+                "missing_branches": []
+              }
+            },
+            {
+              "fixture_id": "overweight",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5734,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "overweight",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.6617,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.03s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "overweight",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5314,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "overweight",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.616,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            }
+          ],
+          "repeat_consistent": true,
+          "all_correct_passed": true,
+          "coverage": {
+            "covered_lines": 4,
+            "num_statements": 4,
+            "covered_branches": 2,
+            "num_branches": 2,
+            "missing_lines": [],
+            "missing_branches": []
+          },
+          "faults": [
+            {
+              "fault": {
+                "id": "overweight-boundary",
+                "kind": "boundary",
+                "old": "<= 20",
+                "new": "< 20",
+                "witness": 20,
+                "expected": "accept",
+                "rationale": "Equality at the specified threshold must follow the inclusive rule."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "overweight",
+                "suite": "baseline",
+                "variant": "overweight-boundary",
+                "status": "survived",
+                "duration_seconds": 0.5493,
+                "exit_code": 0,
+                "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            },
+            {
+              "fault": {
+                "id": "overweight-output",
+                "kind": "output",
+                "old": "return 'accept'",
+                "new": "return None",
+                "witness": 10,
+                "expected": "accept",
+                "rationale": "A qualifying input must return the specified value, not None."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "overweight",
+                "suite": "baseline",
+                "variant": "overweight-output",
+                "status": "killed",
+                "duration_seconds": 0.6816,
+                "exit_code": 1,
+                "stdout": "F.                                                                       [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_0 _________________________________\n\n    def test_case_0():\n>       assert subject(10) == 'accept'\nE       AssertionError: assert None == 'accept'\nE        +  where None = subject(10)\n\ntest_subject.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_0 - AssertionError: assert None == 'accept'\n1 failed, 1 passed in 0.12s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            }
+          ]
+        },
+        "enhanced": {
+          "correct_runs": [
+            {
+              "fixture_id": "overweight",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 2.6565,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.06s\n",
+              "stderr": "",
+              "coverage": {
+                "covered_lines": 4,
+                "num_statements": 4,
+                "covered_branches": 2,
+                "num_branches": 2,
+                "missing_lines": [],
+                "missing_branches": []
+              }
+            },
+            {
+              "fixture_id": "overweight",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.6154,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "overweight",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5995,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "overweight",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5731,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "overweight",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.569,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            }
+          ],
+          "repeat_consistent": true,
+          "all_correct_passed": true,
+          "coverage": {
+            "covered_lines": 4,
+            "num_statements": 4,
+            "covered_branches": 2,
+            "num_branches": 2,
+            "missing_lines": [],
+            "missing_branches": []
+          },
+          "faults": [
+            {
+              "fault": {
+                "id": "overweight-boundary",
+                "kind": "boundary",
+                "old": "<= 20",
+                "new": "< 20",
+                "witness": 20,
+                "expected": "accept",
+                "rationale": "Equality at the specified threshold must follow the inclusive rule."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "overweight",
+                "suite": "enhanced",
+                "variant": "overweight-boundary",
+                "status": "killed",
+                "duration_seconds": 0.6508,
+                "exit_code": 1,
+                "stdout": "..F                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_2 _________________________________\n\n    def test_case_2():\n>       assert subject(20) == 'accept'\nE       AssertionError: assert 'reject' == 'accept'\nE         \nE         - accept\nE         + reject\n\ntest_subject.py:11: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_2 - AssertionError: assert 'reject' == 'acc...\n1 failed, 2 passed in 0.11s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            },
+            {
+              "fault": {
+                "id": "overweight-output",
+                "kind": "output",
+                "old": "return 'accept'",
+                "new": "return None",
+                "witness": 10,
+                "expected": "accept",
+                "rationale": "A qualifying input must return the specified value, not None."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "overweight",
+                "suite": "enhanced",
+                "variant": "overweight-output",
+                "status": "killed",
+                "duration_seconds": 0.6583,
+                "exit_code": 1,
+                "stdout": "F.F                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_0 _________________________________\n\n    def test_case_0():\n>       assert subject(10) == 'accept'\nE       AssertionError: assert None == 'accept'\nE        +  where None = subject(10)\n\ntest_subject.py:5: AssertionError\n_________________________________ test_case_2 _________________________________\n\n    def test_case_2():\n>       assert subject(20) == 'accept'\nE       AssertionError: assert None == 'accept'\nE        +  where None = subject(20)\n\ntest_subject.py:11: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_0 - AssertionError: assert None == 'accept'\nFAILED test_subject.py::test_case_2 - AssertionError: assert None == 'accept'\n2 failed, 1 passed in 0.13s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "freezing",
+      "name": "Freezing threshold",
+      "requirement": "A value at or below zero is classified frozen; above zero is liquid.",
+      "code": "def subject(value):\n    if value <= 0:\n        return 'frozen'\n    return 'liquid'\n",
+      "baseline_cases": [
+        [
+          -5,
+          "frozen"
+        ],
+        [
+          5,
+          "liquid"
+        ]
+      ],
+      "boundary_cases": [
+        [
+          0,
+          "frozen"
+        ]
+      ],
+      "suites": {
+        "baseline": {
+          "correct_runs": [
+            {
+              "fixture_id": "freezing",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 2.2651,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.03s\n",
+              "stderr": "",
+              "coverage": {
+                "covered_lines": 4,
+                "num_statements": 4,
+                "covered_branches": 2,
+                "num_branches": 2,
+                "missing_lines": [],
+                "missing_branches": []
+              }
+            },
+            {
+              "fixture_id": "freezing",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.698,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.03s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "freezing",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.7273,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.03s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "freezing",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.6342,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "freezing",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.688,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            }
+          ],
+          "repeat_consistent": true,
+          "all_correct_passed": true,
+          "coverage": {
+            "covered_lines": 4,
+            "num_statements": 4,
+            "covered_branches": 2,
+            "num_branches": 2,
+            "missing_lines": [],
+            "missing_branches": []
+          },
+          "faults": [
+            {
+              "fault": {
+                "id": "freezing-boundary",
+                "kind": "boundary",
+                "old": "<= 0",
+                "new": "< 0",
+                "witness": 0,
+                "expected": "frozen",
+                "rationale": "Equality at the specified threshold must follow the inclusive rule."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "freezing",
+                "suite": "baseline",
+                "variant": "freezing-boundary",
+                "status": "survived",
+                "duration_seconds": 0.6979,
+                "exit_code": 0,
+                "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            },
+            {
+              "fault": {
+                "id": "freezing-output",
+                "kind": "output",
+                "old": "return 'frozen'",
+                "new": "return None",
+                "witness": -5,
+                "expected": "frozen",
+                "rationale": "A qualifying input must return the specified value, not None."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "freezing",
+                "suite": "baseline",
+                "variant": "freezing-output",
+                "status": "killed",
+                "duration_seconds": 0.7635,
+                "exit_code": 1,
+                "stdout": "F.                                                                       [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_0 _________________________________\n\n    def test_case_0():\n>       assert subject(-5) == 'frozen'\nE       AssertionError: assert None == 'frozen'\nE        +  where None = subject(-5)\n\ntest_subject.py:5: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_0 - AssertionError: assert None == 'frozen'\n1 failed, 1 passed in 0.11s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            }
+          ]
+        },
+        "enhanced": {
+          "correct_runs": [
+            {
+              "fixture_id": "freezing",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 2.2795,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.03s\n",
+              "stderr": "",
+              "coverage": {
+                "covered_lines": 4,
+                "num_statements": 4,
+                "covered_branches": 2,
+                "num_branches": 2,
+                "missing_lines": [],
+                "missing_branches": []
+              }
+            },
+            {
+              "fixture_id": "freezing",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.6019,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.03s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "freezing",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.6534,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.05s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "freezing",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.6212,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "freezing",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.563,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            }
+          ],
+          "repeat_consistent": true,
+          "all_correct_passed": true,
+          "coverage": {
+            "covered_lines": 4,
+            "num_statements": 4,
+            "covered_branches": 2,
+            "num_branches": 2,
+            "missing_lines": [],
+            "missing_branches": []
+          },
+          "faults": [
+            {
+              "fault": {
+                "id": "freezing-boundary",
+                "kind": "boundary",
+                "old": "<= 0",
+                "new": "< 0",
+                "witness": 0,
+                "expected": "frozen",
+                "rationale": "Equality at the specified threshold must follow the inclusive rule."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "freezing",
+                "suite": "enhanced",
+                "variant": "freezing-boundary",
+                "status": "killed",
+                "duration_seconds": 0.6493,
+                "exit_code": 1,
+                "stdout": "..F                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_2 _________________________________\n\n    def test_case_2():\n>       assert subject(0) == 'frozen'\nE       AssertionError: assert 'liquid' == 'frozen'\nE         \nE         - frozen\nE         + liquid\n\ntest_subject.py:11: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_2 - AssertionError: assert 'liquid' == 'fro...\n1 failed, 2 passed in 0.11s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            },
+            {
+              "fault": {
+                "id": "freezing-output",
+                "kind": "output",
+                "old": "return 'frozen'",
+                "new": "return None",
+                "witness": -5,
+                "expected": "frozen",
+                "rationale": "A qualifying input must return the specified value, not None."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "freezing",
+                "suite": "enhanced",
+                "variant": "freezing-output",
+                "status": "killed",
+                "duration_seconds": 0.6411,
+                "exit_code": 1,
+                "stdout": "F.F                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_0 _________________________________\n\n    def test_case_0():\n>       assert subject(-5) == 'frozen'\nE       AssertionError: assert None == 'frozen'\nE        +  where None = subject(-5)\n\ntest_subject.py:5: AssertionError\n_________________________________ test_case_2 _________________________________\n\n    def test_case_2():\n>       assert subject(0) == 'frozen'\nE       AssertionError: assert None == 'frozen'\nE        +  where None = subject(0)\n\ntest_subject.py:11: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_0 - AssertionError: assert None == 'frozen'\nFAILED test_subject.py::test_case_2 - AssertionError: assert None == 'frozen'\n2 failed, 1 passed in 0.11s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "bonus",
+      "name": "Reward points",
+      "requirement": "At least 200 points qualifies for a reward; otherwise no reward.",
+      "code": "def subject(value):\n    if value >= 200:\n        return 'reward'\n    return 'none'\n",
+      "baseline_cases": [
+        [
+          100,
+          "none"
+        ],
+        [
+          300,
+          "reward"
+        ]
+      ],
+      "boundary_cases": [
+        [
+          200,
+          "reward"
+        ]
+      ],
+      "suites": {
+        "baseline": {
+          "correct_runs": [
+            {
+              "fixture_id": "bonus",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 1.9977,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": {
+                "covered_lines": 4,
+                "num_statements": 4,
+                "covered_branches": 2,
+                "num_branches": 2,
+                "missing_lines": [],
+                "missing_branches": []
+              }
+            },
+            {
+              "fixture_id": "bonus",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5488,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "bonus",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5455,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "bonus",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5309,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "bonus",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5756,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            }
+          ],
+          "repeat_consistent": true,
+          "all_correct_passed": true,
+          "coverage": {
+            "covered_lines": 4,
+            "num_statements": 4,
+            "covered_branches": 2,
+            "num_branches": 2,
+            "missing_lines": [],
+            "missing_branches": []
+          },
+          "faults": [
+            {
+              "fault": {
+                "id": "bonus-boundary",
+                "kind": "boundary",
+                "old": ">= 200",
+                "new": "> 200",
+                "witness": 200,
+                "expected": "reward",
+                "rationale": "Equality at the specified threshold must follow the inclusive rule."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "bonus",
+                "suite": "baseline",
+                "variant": "bonus-boundary",
+                "status": "survived",
+                "duration_seconds": 0.553,
+                "exit_code": 0,
+                "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            },
+            {
+              "fault": {
+                "id": "bonus-output",
+                "kind": "output",
+                "old": "return 'reward'",
+                "new": "return None",
+                "witness": 300,
+                "expected": "reward",
+                "rationale": "A qualifying input must return the specified value, not None."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "bonus",
+                "suite": "baseline",
+                "variant": "bonus-output",
+                "status": "killed",
+                "duration_seconds": 0.6235,
+                "exit_code": 1,
+                "stdout": ".F                                                                       [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_1 _________________________________\n\n    def test_case_1():\n>       assert subject(300) == 'reward'\nE       AssertionError: assert None == 'reward'\nE        +  where None = subject(300)\n\ntest_subject.py:8: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_1 - AssertionError: assert None == 'reward'\n1 failed, 1 passed in 0.12s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            }
+          ]
+        },
+        "enhanced": {
+          "correct_runs": [
+            {
+              "fixture_id": "bonus",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 1.9717,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.03s\n",
+              "stderr": "",
+              "coverage": {
+                "covered_lines": 4,
+                "num_statements": 4,
+                "covered_branches": 2,
+                "num_branches": 2,
+                "missing_lines": [],
+                "missing_branches": []
+              }
+            },
+            {
+              "fixture_id": "bonus",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5596,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "bonus",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5481,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "bonus",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5281,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "bonus",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5375,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            }
+          ],
+          "repeat_consistent": true,
+          "all_correct_passed": true,
+          "coverage": {
+            "covered_lines": 4,
+            "num_statements": 4,
+            "covered_branches": 2,
+            "num_branches": 2,
+            "missing_lines": [],
+            "missing_branches": []
+          },
+          "faults": [
+            {
+              "fault": {
+                "id": "bonus-boundary",
+                "kind": "boundary",
+                "old": ">= 200",
+                "new": "> 200",
+                "witness": 200,
+                "expected": "reward",
+                "rationale": "Equality at the specified threshold must follow the inclusive rule."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "bonus",
+                "suite": "enhanced",
+                "variant": "bonus-boundary",
+                "status": "killed",
+                "duration_seconds": 0.6871,
+                "exit_code": 1,
+                "stdout": "..F                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_2 _________________________________\n\n    def test_case_2():\n>       assert subject(200) == 'reward'\nE       AssertionError: assert 'none' == 'reward'\nE         \nE         - reward\nE         + none\n\ntest_subject.py:11: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_2 - AssertionError: assert 'none' == 'reward'\n1 failed, 2 passed in 0.11s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            },
+            {
+              "fault": {
+                "id": "bonus-output",
+                "kind": "output",
+                "old": "return 'reward'",
+                "new": "return None",
+                "witness": 300,
+                "expected": "reward",
+                "rationale": "A qualifying input must return the specified value, not None."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "bonus",
+                "suite": "enhanced",
+                "variant": "bonus-output",
+                "status": "killed",
+                "duration_seconds": 0.6507,
+                "exit_code": 1,
+                "stdout": ".FF                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_1 _________________________________\n\n    def test_case_1():\n>       assert subject(300) == 'reward'\nE       AssertionError: assert None == 'reward'\nE        +  where None = subject(300)\n\ntest_subject.py:8: AssertionError\n_________________________________ test_case_2 _________________________________\n\n    def test_case_2():\n>       assert subject(200) == 'reward'\nE       AssertionError: assert None == 'reward'\nE        +  where None = subject(200)\n\ntest_subject.py:11: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_1 - AssertionError: assert None == 'reward'\nFAILED test_subject.py::test_case_2 - AssertionError: assert None == 'reward'\n2 failed, 1 passed in 0.11s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "length",
+      "name": "Length validation",
+      "requirement": "A submitted length of at least 8 is accepted; shorter lengths are rejected.",
+      "code": "def subject(value):\n    if value >= 8:\n        return True\n    return False\n",
+      "baseline_cases": [
+        [
+          4,
+          false
+        ],
+        [
+          12,
+          true
+        ]
+      ],
+      "boundary_cases": [
+        [
+          8,
+          true
+        ]
+      ],
+      "suites": {
+        "baseline": {
+          "correct_runs": [
+            {
+              "fixture_id": "length",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 2.0759,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.03s\n",
+              "stderr": "",
+              "coverage": {
+                "covered_lines": 4,
+                "num_statements": 4,
+                "covered_branches": 2,
+                "num_branches": 2,
+                "missing_lines": [],
+                "missing_branches": []
+              }
+            },
+            {
+              "fixture_id": "length",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.6205,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "length",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5789,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "length",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.6066,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "length",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.6257,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            }
+          ],
+          "repeat_consistent": true,
+          "all_correct_passed": true,
+          "coverage": {
+            "covered_lines": 4,
+            "num_statements": 4,
+            "covered_branches": 2,
+            "num_branches": 2,
+            "missing_lines": [],
+            "missing_branches": []
+          },
+          "faults": [
+            {
+              "fault": {
+                "id": "length-boundary",
+                "kind": "boundary",
+                "old": ">= 8",
+                "new": "> 8",
+                "witness": 8,
+                "expected": true,
+                "rationale": "Equality at the specified threshold must follow the inclusive rule."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "length",
+                "suite": "baseline",
+                "variant": "length-boundary",
+                "status": "survived",
+                "duration_seconds": 0.5798,
+                "exit_code": 0,
+                "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            },
+            {
+              "fault": {
+                "id": "length-output",
+                "kind": "output",
+                "old": "return True",
+                "new": "return None",
+                "witness": 12,
+                "expected": true,
+                "rationale": "A qualifying input must return the specified value, not None."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "length",
+                "suite": "baseline",
+                "variant": "length-output",
+                "status": "killed",
+                "duration_seconds": 0.7868,
+                "exit_code": 1,
+                "stdout": ".F                                                                       [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_1 _________________________________\n\n    def test_case_1():\n>       assert subject(12) == True\nE       assert None == True\nE        +  where None = subject(12)\n\ntest_subject.py:8: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_1 - assert None == True\n1 failed, 1 passed in 0.17s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            }
+          ]
+        },
+        "enhanced": {
+          "correct_runs": [
+            {
+              "fixture_id": "length",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 2.1258,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.04s\n",
+              "stderr": "",
+              "coverage": {
+                "covered_lines": 4,
+                "num_statements": 4,
+                "covered_branches": 2,
+                "num_branches": 2,
+                "missing_lines": [],
+                "missing_branches": []
+              }
+            },
+            {
+              "fixture_id": "length",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.583,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "length",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.6295,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "length",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5948,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "length",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5678,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            }
+          ],
+          "repeat_consistent": true,
+          "all_correct_passed": true,
+          "coverage": {
+            "covered_lines": 4,
+            "num_statements": 4,
+            "covered_branches": 2,
+            "num_branches": 2,
+            "missing_lines": [],
+            "missing_branches": []
+          },
+          "faults": [
+            {
+              "fault": {
+                "id": "length-boundary",
+                "kind": "boundary",
+                "old": ">= 8",
+                "new": "> 8",
+                "witness": 8,
+                "expected": true,
+                "rationale": "Equality at the specified threshold must follow the inclusive rule."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "length",
+                "suite": "enhanced",
+                "variant": "length-boundary",
+                "status": "killed",
+                "duration_seconds": 0.6574,
+                "exit_code": 1,
+                "stdout": "..F                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_2 _________________________________\n\n    def test_case_2():\n>       assert subject(8) == True\nE       assert False == True\nE        +  where False = subject(8)\n\ntest_subject.py:11: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_2 - assert False == True\n1 failed, 2 passed in 0.11s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            },
+            {
+              "fault": {
+                "id": "length-output",
+                "kind": "output",
+                "old": "return True",
+                "new": "return None",
+                "witness": 12,
+                "expected": true,
+                "rationale": "A qualifying input must return the specified value, not None."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "length",
+                "suite": "enhanced",
+                "variant": "length-output",
+                "status": "killed",
+                "duration_seconds": 0.709,
+                "exit_code": 1,
+                "stdout": ".FF                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_1 _________________________________\n\n    def test_case_1():\n>       assert subject(12) == True\nE       assert None == True\nE        +  where None = subject(12)\n\ntest_subject.py:8: AssertionError\n_________________________________ test_case_2 _________________________________\n\n    def test_case_2():\n>       assert subject(8) == True\nE       assert None == True\nE        +  where None = subject(8)\n\ntest_subject.py:11: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_1 - assert None == True\nFAILED test_subject.py::test_case_2 - assert None == True\n2 failed, 1 passed in 0.11s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "username",
+      "name": "Username length",
+      "requirement": "A string with at least 3 characters is valid; shorter strings are invalid.",
+      "code": "def subject(value):\n    if len(value) >= 3:\n        return True\n    return False\n",
+      "baseline_cases": [
+        [
+          "ab",
+          false
+        ],
+        [
+          "alice",
+          true
+        ]
+      ],
+      "boundary_cases": [
+        [
+          "XXX",
+          true
+        ]
+      ],
+      "suites": {
+        "baseline": {
+          "correct_runs": [
+            {
+              "fixture_id": "username",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 1.9994,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.03s\n",
+              "stderr": "",
+              "coverage": {
+                "covered_lines": 4,
+                "num_statements": 4,
+                "covered_branches": 2,
+                "num_branches": 2,
+                "missing_lines": [],
+                "missing_branches": []
+              }
+            },
+            {
+              "fixture_id": "username",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.549,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "username",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.6146,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "username",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.6382,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "username",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5827,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            }
+          ],
+          "repeat_consistent": true,
+          "all_correct_passed": true,
+          "coverage": {
+            "covered_lines": 4,
+            "num_statements": 4,
+            "covered_branches": 2,
+            "num_branches": 2,
+            "missing_lines": [],
+            "missing_branches": []
+          },
+          "faults": [
+            {
+              "fault": {
+                "id": "username-boundary",
+                "kind": "boundary",
+                "old": ">= 3",
+                "new": "> 3",
+                "witness": "XXX",
+                "expected": true,
+                "rationale": "The minimum permitted length must be accepted."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "username",
+                "suite": "baseline",
+                "variant": "username-boundary",
+                "status": "survived",
+                "duration_seconds": 0.5408,
+                "exit_code": 0,
+                "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            },
+            {
+              "fault": {
+                "id": "username-output",
+                "kind": "output",
+                "old": "return True",
+                "new": "return None",
+                "witness": "alice",
+                "expected": true,
+                "rationale": "A valid string must return True, not None."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "username",
+                "suite": "baseline",
+                "variant": "username-output",
+                "status": "killed",
+                "duration_seconds": 0.6574,
+                "exit_code": 1,
+                "stdout": ".F                                                                       [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_1 _________________________________\n\n    def test_case_1():\n>       assert subject('alice') == True\nE       AssertionError: assert None == True\nE        +  where None = subject('alice')\n\ntest_subject.py:8: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_1 - AssertionError: assert None == True\n1 failed, 1 passed in 0.10s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            }
+          ]
+        },
+        "enhanced": {
+          "correct_runs": [
+            {
+              "fixture_id": "username",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 2.1419,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.03s\n",
+              "stderr": "",
+              "coverage": {
+                "covered_lines": 4,
+                "num_statements": 4,
+                "covered_branches": 2,
+                "num_branches": 2,
+                "missing_lines": [],
+                "missing_branches": []
+              }
+            },
+            {
+              "fixture_id": "username",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5518,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "username",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5685,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "username",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5431,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "username",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5723,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.03s\n",
+              "stderr": "",
+              "coverage": null
+            }
+          ],
+          "repeat_consistent": true,
+          "all_correct_passed": true,
+          "coverage": {
+            "covered_lines": 4,
+            "num_statements": 4,
+            "covered_branches": 2,
+            "num_branches": 2,
+            "missing_lines": [],
+            "missing_branches": []
+          },
+          "faults": [
+            {
+              "fault": {
+                "id": "username-boundary",
+                "kind": "boundary",
+                "old": ">= 3",
+                "new": "> 3",
+                "witness": "XXX",
+                "expected": true,
+                "rationale": "The minimum permitted length must be accepted."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "username",
+                "suite": "enhanced",
+                "variant": "username-boundary",
+                "status": "killed",
+                "duration_seconds": 0.6586,
+                "exit_code": 1,
+                "stdout": "..F                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_2 _________________________________\n\n    def test_case_2():\n>       assert subject('XXX') == True\nE       AssertionError: assert False == True\nE        +  where False = subject('XXX')\n\ntest_subject.py:11: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_2 - AssertionError: assert False == True\n1 failed, 2 passed in 0.10s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            },
+            {
+              "fault": {
+                "id": "username-output",
+                "kind": "output",
+                "old": "return True",
+                "new": "return None",
+                "witness": "alice",
+                "expected": true,
+                "rationale": "A valid string must return True, not None."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "username",
+                "suite": "enhanced",
+                "variant": "username-output",
+                "status": "killed",
+                "duration_seconds": 0.6965,
+                "exit_code": 1,
+                "stdout": ".FF                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_1 _________________________________\n\n    def test_case_1():\n>       assert subject('alice') == True\nE       AssertionError: assert None == True\nE        +  where None = subject('alice')\n\ntest_subject.py:8: AssertionError\n_________________________________ test_case_2 _________________________________\n\n    def test_case_2():\n>       assert subject('XXX') == True\nE       AssertionError: assert None == True\nE        +  where None = subject('XXX')\n\ntest_subject.py:11: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_1 - AssertionError: assert None == True\nFAILED test_subject.py::test_case_2 - AssertionError: assert None == True\n2 failed, 1 passed in 0.15s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "reference",
+      "name": "Reference code length",
+      "requirement": "A string with at least 6 characters is valid; shorter strings are invalid.",
+      "code": "def subject(value):\n    if len(value) >= 6:\n        return True\n    return False\n",
+      "baseline_cases": [
+        [
+          "ABC",
+          false
+        ],
+        [
+          "ABCDEFGH",
+          true
+        ]
+      ],
+      "boundary_cases": [
+        [
+          "XXXXXX",
+          true
+        ]
+      ],
+      "suites": {
+        "baseline": {
+          "correct_runs": [
+            {
+              "fixture_id": "reference",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 1.9868,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.03s\n",
+              "stderr": "",
+              "coverage": {
+                "covered_lines": 4,
+                "num_statements": 4,
+                "covered_branches": 2,
+                "num_branches": 2,
+                "missing_lines": [],
+                "missing_branches": []
+              }
+            },
+            {
+              "fixture_id": "reference",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5581,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "reference",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5533,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "reference",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.6074,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "reference",
+              "suite": "baseline",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.6223,
+              "exit_code": 0,
+              "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            }
+          ],
+          "repeat_consistent": true,
+          "all_correct_passed": true,
+          "coverage": {
+            "covered_lines": 4,
+            "num_statements": 4,
+            "covered_branches": 2,
+            "num_branches": 2,
+            "missing_lines": [],
+            "missing_branches": []
+          },
+          "faults": [
+            {
+              "fault": {
+                "id": "reference-boundary",
+                "kind": "boundary",
+                "old": ">= 6",
+                "new": "> 6",
+                "witness": "XXXXXX",
+                "expected": true,
+                "rationale": "The minimum permitted length must be accepted."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "reference",
+                "suite": "baseline",
+                "variant": "reference-boundary",
+                "status": "survived",
+                "duration_seconds": 0.5993,
+                "exit_code": 0,
+                "stdout": "..                                                                       [100%]\n2 passed in 0.02s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            },
+            {
+              "fault": {
+                "id": "reference-output",
+                "kind": "output",
+                "old": "return True",
+                "new": "return None",
+                "witness": "ABCDEFGH",
+                "expected": true,
+                "rationale": "A valid string must return True, not None."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "reference",
+                "suite": "baseline",
+                "variant": "reference-output",
+                "status": "killed",
+                "duration_seconds": 0.7194,
+                "exit_code": 1,
+                "stdout": ".F                                                                       [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_1 _________________________________\n\n    def test_case_1():\n>       assert subject('ABCDEFGH') == True\nE       AssertionError: assert None == True\nE        +  where None = subject('ABCDEFGH')\n\ntest_subject.py:8: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_1 - AssertionError: assert None == True\n1 failed, 1 passed in 0.12s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            }
+          ]
+        },
+        "enhanced": {
+          "correct_runs": [
+            {
+              "fixture_id": "reference",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 2.1202,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.03s\n",
+              "stderr": "",
+              "coverage": {
+                "covered_lines": 4,
+                "num_statements": 4,
+                "covered_branches": 2,
+                "num_branches": 2,
+                "missing_lines": [],
+                "missing_branches": []
+              }
+            },
+            {
+              "fixture_id": "reference",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.6111,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "reference",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5772,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "reference",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5612,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            },
+            {
+              "fixture_id": "reference",
+              "suite": "enhanced",
+              "variant": "correct",
+              "status": "passed",
+              "duration_seconds": 0.5648,
+              "exit_code": 0,
+              "stdout": "...                                                                      [100%]\n3 passed in 0.02s\n",
+              "stderr": "",
+              "coverage": null
+            }
+          ],
+          "repeat_consistent": true,
+          "all_correct_passed": true,
+          "coverage": {
+            "covered_lines": 4,
+            "num_statements": 4,
+            "covered_branches": 2,
+            "num_branches": 2,
+            "missing_lines": [],
+            "missing_branches": []
+          },
+          "faults": [
+            {
+              "fault": {
+                "id": "reference-boundary",
+                "kind": "boundary",
+                "old": ">= 6",
+                "new": "> 6",
+                "witness": "XXXXXX",
+                "expected": true,
+                "rationale": "The minimum permitted length must be accepted."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "reference",
+                "suite": "enhanced",
+                "variant": "reference-boundary",
+                "status": "killed",
+                "duration_seconds": 0.6224,
+                "exit_code": 1,
+                "stdout": "..F                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_2 _________________________________\n\n    def test_case_2():\n>       assert subject('XXXXXX') == True\nE       AssertionError: assert False == True\nE        +  where False = subject('XXXXXX')\n\ntest_subject.py:11: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_2 - AssertionError: assert False == True\n1 failed, 2 passed in 0.13s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            },
+            {
+              "fault": {
+                "id": "reference-output",
+                "kind": "output",
+                "old": "return True",
+                "new": "return None",
+                "witness": "ABCDEFGH",
+                "expected": true,
+                "rationale": "A valid string must return True, not None."
+              },
+              "witness_validated": true,
+              "run": {
+                "fixture_id": "reference",
+                "suite": "enhanced",
+                "variant": "reference-output",
+                "status": "killed",
+                "duration_seconds": 0.7019,
+                "exit_code": 1,
+                "stdout": ".FF                                                                      [100%]\n================================== FAILURES ===================================\n_________________________________ test_case_1 _________________________________\n\n    def test_case_1():\n>       assert subject('ABCDEFGH') == True\nE       AssertionError: assert None == True\nE        +  where None = subject('ABCDEFGH')\n\ntest_subject.py:8: AssertionError\n_________________________________ test_case_2 _________________________________\n\n    def test_case_2():\n>       assert subject('XXXXXX') == True\nE       AssertionError: assert None == True\nE        +  where None = subject('XXXXXX')\n\ntest_subject.py:11: AssertionError\n=========================== short test summary info ===========================\nFAILED test_subject.py::test_case_1 - AssertionError: assert None == True\nFAILED test_subject.py::test_case_2 - AssertionError: assert None == True\n2 failed, 1 passed in 0.13s\n",
+                "stderr": "",
+                "coverage": null
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}
